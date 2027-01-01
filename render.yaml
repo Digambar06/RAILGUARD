@@ -1,0 +1,50 @@
+# Render Blueprint deployment configuration for RAILGUARD
+# NOTE: Set all `sync: false` secrets securely in the Render Dashboard.
+# NEVER commit private signing keys, database passwords, or admin credentials.
+services:
+  - type: web
+    name: railguard-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: RAILGUARD_ENV
+        value: production
+      - key: RAILGUARD_APP_NAME
+        value: RAILGUARD
+      - key: RAILGUARD_ISSUER
+        value: RAILGUARD-DEMO-ISSUER-IN
+      - key: RAILGUARD_KEY_ID
+        value: rg-prod-2027-k1
+      - key: RAILGUARD_SEED_DEMO
+        value: "false"
+      - key: RAILGUARD_COOKIE_SECURE
+        value: "true"
+      - key: DATABASE_URL
+        sync: false  # Supabase PostgreSQL URL: postgresql+psycopg://USER:PASS@HOST:5432/postgres?sslmode=require
+      - key: RAILGUARD_SESSION_SECRET
+        generateValue: true
+      - key: RAILGUARD_ED25519_PRIVATE_KEY_B64
+        sync: false  # Generate locally with `python scripts/generate_keys.py` and paste base64 value
+      - key: RAILGUARD_ALLOWED_ORIGINS
+        sync: false  # e.g. https://railguard-demo.onrender.com
+      - key: RAILGUARD_ADMIN_USERNAME
+        sync: false
+      - key: RAILGUARD_ADMIN_EMAIL
+        sync: false
+      - key: RAILGUARD_ADMIN_PASSWORD
+        sync: false
+      - key: RAILGUARD_OPERATOR_USERNAME
+        sync: false
+      - key: RAILGUARD_OPERATOR_EMAIL
+        sync: false
+      - key: RAILGUARD_OPERATOR_PASSWORD
+        sync: false
+      - key: RAILGUARD_INSPECTOR_USERNAME
+        sync: false
+      - key: RAILGUARD_INSPECTOR_EMAIL
+        sync: false
+      - key: RAILGUARD_INSPECTOR_PASSWORD
+        sync: false
